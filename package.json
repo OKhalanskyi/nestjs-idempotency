@@ -1,0 +1,66 @@
+{
+  "name": "nestjs-idempotency",
+  "version": "0.1.0",
+  "description": "Idempotency-Key decorator and atomic request-deduplication interceptor for NestJS (Express & Fastify, Redis & in-memory stores).",
+  "keywords": [
+    "nestjs",
+    "idempotency",
+    "idempotency-key",
+    "redis",
+    "interceptor",
+    "rest-api",
+    "typescript"
+  ],
+  "homepage": "https://github.com/OKhalanskyi/nestjs-idempotency",
+  "bugs": {
+    "url": "https://github.com/OKhalanskyi/nestjs-idempotency/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OKhalanskyi/nestjs-idempotency.git"
+  },
+  "license": "MIT",
+  "author": "Oleh Khalanskyi",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^10.0.0 || ^11.0.0 || ^12.0.0",
+    "reflect-metadata": "^0.1.13 || ^0.2.0",
+    "rxjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/testing": "^11.0.0",
+    "@types/node": "^22.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "supertest": "^7.0.0",
+    "@types/supertest": "^6.0.2",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
