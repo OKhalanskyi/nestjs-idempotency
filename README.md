@@ -19,7 +19,7 @@ Naive `GET`-then-`SET` idempotency interceptors suffer from race conditions on c
 ## Installation
 
 ```bash
-npm install nestjs-idempotency
+npm install @okhalanskyi/nestjs-idempotency
 ```
 
 ## Quick Start
@@ -33,7 +33,7 @@ import Redis from 'ioredis';
 import {
   IdempotencyModule,
   RedisIdempotencyStore,
-} from 'nestjs-idempotency';
+} from '@okhalanskyi/nestjs-idempotency';
 
 @Module({
   imports: [
@@ -59,7 +59,7 @@ export class AppModule {}
 
 ```ts
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
-import { Idempotent } from 'nestjs-idempotency';
+import { Idempotent } from '@okhalanskyi/nestjs-idempotency';
 
 @Controller('payments')
 export class PaymentsController {
@@ -92,7 +92,7 @@ import type {
   ClaimResult,
   IdempotencyStore,
   StoredIdempotencyResponse,
-} from 'nestjs-idempotency';
+} from '@okhalanskyi/nestjs-idempotency';
 ```
 
 ## License
