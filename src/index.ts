@@ -25,6 +25,16 @@ export type {
 } from './interfaces.js';
 export { MemoryIdempotencyStore } from './stores/memory.store.js';
 export {
+  DEFAULT_IDEMPOTENCY_TABLE,
+  PostgresIdempotencyStore,
+  buildIdempotencyTableSql,
+  createPrismaQueryable,
+  quotePostgresTableName,
+  type PostgresIdempotencyStoreOptions,
+  type PostgresQueryable,
+  type PrismaRawClientLike,
+} from './stores/postgres.store.js';
+export {
   RedisIdempotencyStore,
   type RedisEvalClient,
   type RedisIdempotencyStoreOptions,

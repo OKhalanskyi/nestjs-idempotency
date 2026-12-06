@@ -244,12 +244,21 @@ export class IdempotencyInterceptor implements NestInterceptor {
     res: Record<string, any>,
     names?: string[],
   ): Record<string, string> | undefined {
-    if (!names || names.length === 0 || typeof res?.getHeader !== 'function') {
+    if (!names || names.length === 0) {
+      return undefined;
+    }
+    const readHeader =
+      typeof res?.getHeader === 'function'
+        ? (n: string) => res.getHeader(n) ?? res.raw?.getHeader?.(n)
+        : typeof res?.raw?.getHeader === 'function'
+          ? (n: string) => res.raw.getHeader(n)
+          : null;
+    if (!readHeader) {
       return undefined;
     }
     const captured: Record<string, string> = {};
     for (const name of names) {
-      const val = res.getHeader(name);
+      const val = readHeader(name);
       if (typeof val === 'string' || typeof val === 'number') {
         captured[name] = String(val);
       }

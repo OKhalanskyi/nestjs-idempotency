@@ -84,9 +84,32 @@ export class PaymentsController {
 | Missing, empty, repeated, or overlong key when `required: true` | `400 Bad Request` |
 | Handler throws an error | Releases in-flight lock (guarded by `lockToken`) and propagates the error so retries can run |
 
+## PostgreSQL Store (No Redis Required)
+
+If your stack already runs PostgreSQL (`pg` or Prisma), use `PostgresIdempotencyStore` — it claims keys in a single atomic CTE (`INSERT ... ON CONFLICT DO UPDATE WHERE expires_at <= NOW()`) with `lock_token` fencing:
+
+```ts
+import { Pool } from 'pg';
+import {
+  IdempotencyModule,
+  PostgresIdempotencyStore,
+  buildIdempotencyTableSql,
+} from '@okhalanskyi/nestjs-idempotency';
+
+// Migration DDL: console.log(buildIdempotencyTableSql('idempotency_keys'));
+
+IdempotencyModule.forRootAsync({
+  inject: [Pool],
+  useFactory: (pool: Pool) => ({
+    store: new PostgresIdempotencyStore({ db: pool, tableName: 'idempotency_keys' }),
+    ttlMs: 24 * 60 * 60 * 1000,
+  }),
+});
+```
+
 ## Custom Store Adapter
 
-Implement `IdempotencyStore` to back deduplication with PostgreSQL, DynamoDB, or another Redis client:
+Implement `IdempotencyStore` to back deduplication with DynamoDB or another storage engine:
 
 ```ts
 import type {
